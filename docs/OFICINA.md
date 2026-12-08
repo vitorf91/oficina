@@ -206,6 +206,8 @@ Its terminal lives in the official Orca's own daemon, so the fork cannot attach 
 - Text-only change: check the diff and the format; nothing else runs.
 - The full test battery and the packaged build (`oficina-local.mjs build`) run in `pnpm oficina:sync` and before installing a release, not on every change.
 - Keep local checks within about 2 minutes; there is no CI to wait for.
+- Merge: a Claude Code or Codex session merges its own PR with `pr-merge <n> --squash --delete-branch` into `oficina`; a pi session returns the PR. The "Merging Pull Requests" section of the upstream AGENTS.md (wait for `.github/workflows/pr.yml`) does not apply here: Actions is off on the fork. AGENTS.md and CLAUDE.md stay stock Orca so syncs stay cheap; what is the fork's own lives in this file.
+- No external users: no `scripts/risco.txt`, no production smoke. Going back is `git revert` of the PR on `oficina` and reinstalling the previous local build.
 
 ## Keeping upstream merges cheap
 
